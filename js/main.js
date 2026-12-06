@@ -54,7 +54,7 @@ const english = {
 
   "hero.title": "Hi, I'm Samandar",
   "hero.subtitle": "Cybersecurity & web development",
-  "hero.intro": "I'm a student. I'm learning Python and building websites from scratch. I'm also into Linux, AI video and music.",
+  "hero.intro": "I'm a student. I'm learning Python and building websites from scratch. I'm also into Linux and cybersecurity.",
   "hero.projects": "My projects",
   "hero.contact": "Get in touch",
   "home.projects": "// Latest projects",
