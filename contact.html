@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Xavfsizlik: CSP (Content Security Policy) brauzerga faqat ruxsat berilgan joylardan
        kod, shrift va ma'lumot yuklashni aytadi. Begona skript sahifaga kirib ololmaydi -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://vvlugouumaiwvsxvilxc.supabase.co wss://vvlugouumaiwvsxvilxc.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://vvlugouumaiwvsxvilxc.supabase.co wss://vvlugouumaiwvsxvilxc.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <!-- Boshqa saytga o'tganda manzilimizning faqat domeni yuboriladi -->
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="Samandar bilan bog'lanish">
@@ -56,17 +56,17 @@
     <!-- form: xabar yuborish formasi. Xabar Supabase bazasiga yoziladi -->
     <form class="contact-form">
       <label>Ismingiz
-        <input type="text" name="name" placeholder="Ismingiz" required>
+        <input type="text" name="name" placeholder="Ismingiz" required maxlength="100" autocomplete="name">
         <!-- required: bo'sh qoldirib bo'lmaydi -->
       </label>
 
       <label>Email
-        <input type="email" name="email" placeholder="email@misol.uz" required>
+        <input type="email" name="email" placeholder="email@misol.uz" required maxlength="200" autocomplete="email">
         <!-- type="email": brauzer email to'g'ri yozilganini tekshiradi -->
       </label>
 
       <label>Xabar
-        <textarea name="message" rows="5" placeholder="Xabaringiz..." required></textarea>
+        <textarea name="message" rows="5" placeholder="Xabaringiz..." required maxlength="3000"></textarea>
       </label>
 
       <!-- Spam-robotlar uchun tuzoq: odamga ko'rinmaydi. To'ldirilsa, xabar yuborilmaydi -->

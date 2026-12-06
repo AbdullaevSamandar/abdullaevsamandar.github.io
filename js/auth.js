@@ -56,7 +56,7 @@ registerForm.addEventListener("submit", async (event) => {
     // Bazada xato: ko'pincha bu username allaqachon band degani
     const text = error.message.includes("Database error")
       ? "Bu username band. Boshqasini tanlang."
-      : "Xato: " + error.message;
+      : "Ro'yxatdan o'tib bo'lmadi. Ma'lumotlarni tekshirib, birozdan keyin qayta urinib ko'ring.";
     showMessage(text, "error");
   } else {
     showMessage("Tayyor! Emailingizga tasdiqlash xati yuborildi. Xatdagi havolani bosing.", "ok");
@@ -108,7 +108,7 @@ document.querySelectorAll(".auth-oauth").forEach((btn) => {
       provider: btn.dataset.provider,   // "github"
       options: { redirectTo: location.href.replace("login.html", "index.html") }
     });
-    if (error) showMessage("Xato: " + error.message, "error");
+    if (error) showMessage("GitHub orqali kirib bo'lmadi. Qayta urinib ko'ring.", "error");
   });
 });
 

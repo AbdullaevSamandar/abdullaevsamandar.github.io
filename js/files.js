@@ -18,7 +18,7 @@ function humanSize(bytes) {
 sessionReady.then(async () => {
   if (!db) { filesGate.textContent = "Supabase ulanmagan."; return; }
   if (!currentUser) {
-    filesGate.innerHTML = 'Fayllarni ko\'rish uchun <a href="login.html">kiring yoki ro\'yxatdan o\'ting</a>.';
+    filesGate.replaceChildren("Fayllarni ko'rish uchun ", makeLoginLink("kiring yoki ro'yxatdan o'ting"), ".");
     return;
   }
 
@@ -73,7 +73,7 @@ async function download(file, btn) {
   btn.disabled = false;
 
   if (error) {
-    filesMsg.textContent = "Yuklab bo'lmadi: " + error.message;
+    filesMsg.textContent = "Yuklab bo'lmadi. Qayta urinib ko\'ring.";
     filesMsg.className = "auth-message error";
     return;
   }

@@ -71,3 +71,13 @@ function addNavLink(loginLink, href, text, i18nKey) {
   li.append(a);
   loginLink.parentElement.before(li);
 }
+
+
+// "Kiring" havolasini xavfsiz yasaydi (innerHTML ishlatmasdan).
+// innerHTML matnni kod sifatida o'qiydi, shuning uchun undan qochamiz
+function makeLoginLink(text) {
+  const a = document.createElement("a");
+  a.href = "login.html";
+  a.textContent = text;
+  return a;
+}

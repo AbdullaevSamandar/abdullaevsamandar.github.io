@@ -147,7 +147,7 @@ commentForm.addEventListener("submit", async (event) => {
   if (!body) return;
 
   const { error } = await db.from("comments").insert({ post_id: postId, body });
-  if (error) return sayComment("Yuborilmadi: " + error.message, "error");
+  if (error) return sayComment("Yuborilmadi. Qayta urinib ko\'ring.", "error");
 
   commentForm.reset();
   sayComment("Izoh qo'shildi.", "ok");
@@ -177,7 +177,7 @@ function showReplyForm(box, parent) {
     const { error } = await db.from("comments").insert({
       post_id: postId, parent_id: parent.id, body: area.value.trim()
     });
-    if (error) return sayComment("Javob yuborilmadi: " + error.message, "error");
+    if (error) return sayComment("Javob yuborilmadi. Qayta urinib ko\'ring.", "error");
     sayComment("Javob qo'shildi.", "ok");
     loadComments();
   });
@@ -191,7 +191,7 @@ function showReplyForm(box, parent) {
 async function deleteComment(c) {
   if (!confirm("Izoh o'chirilsinmi?")) return;
   const { error } = await db.from("comments").delete().eq("id", c.id);
-  if (error) return sayComment("O'chirilmadi: " + error.message, "error");
+  if (error) return sayComment("O'chirilmadi. Qayta urinib ko\'ring.", "error");
   sayComment("Izoh o'chirildi.", "ok");
   loadComments();
 }

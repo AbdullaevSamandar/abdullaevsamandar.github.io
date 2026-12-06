@@ -3,6 +3,14 @@
 // Hamma sahifalar shu bitta faylni ishlatadi
 // ============================================
 
+// Xavfsizlik: "clickjacking"dan himoya. Yomon sayt bizning saytni ko'rinmas
+// ramka (iframe) ichiga qo'yib, foydalanuvchini aldab tugma bostirishi mumkin.
+// Agar sahifa boshqa sayt ichida ochilgan bo'lsa, uni yashiramiz va o'zimizga o'tamiz
+if (window.top !== window.self) {
+  document.documentElement.style.display = "none";
+  try { window.top.location = window.location.href; } catch (e) { /* ruxsat berilmasa, yashirin qoladi */ }
+}
+
 // Foydalanuvchi kompyuterida "harakatni kamaytirish" yoqilganmi?
 // Yoqilgan bo'lsa, animatsiyalarni o'chiramiz (ba'zi odamlarga harakat noqulay)
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

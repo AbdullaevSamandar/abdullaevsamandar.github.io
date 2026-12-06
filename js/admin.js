@@ -31,7 +31,7 @@ sessionReady.then(() => {
   if (!db) {
     gate.textContent = "Supabase ulanmagan.";
   } else if (!currentUser) {
-    gate.innerHTML = 'Avval <a href="login.html">kiring</a>.';
+    gate.replaceChildren("Avval ", makeLoginLink("kiring"), ".");
   } else if (currentProfile?.role !== "admin") {
     gate.textContent = "Bu sahifa faqat admin uchun.";
   } else {
@@ -73,7 +73,7 @@ async function loadPosts() {
     .select("id, title, body, published, created_at")
     .order("created_at", { ascending: false });
 
-  if (error) return say("Postlarni yuklab bo'lmadi: " + error.message, "error");
+  if (error) return say("Postlarni yuklab bo'lmadi. Qayta urinib ko\'ring.", "error");
   posts = data;
   renderPosts();
 }
@@ -139,7 +139,7 @@ postForm.addEventListener("submit", async (event) => {
     ? await db.from("posts").update(post).eq("id", id)
     : await db.from("posts").insert(post);
 
-  if (error) return say("Saqlanmadi: " + error.message, "error");
+  if (error) return say("Saqlanmadi. Qayta urinib ko\'ring.", "error");
   say(id ? "Post yangilandi." : "Post qo'shildi.", "ok");
   resetForm();
   loadPosts();
@@ -149,7 +149,7 @@ async function deletePost(post) {
   // confirm: "Rostdan ham?" deb so'raydigan oyna
   if (!confirm('"' + post.title + '" o\'chirilsinmi? Qaytarib bo\'lmaydi.')) return;
   const { error } = await db.from("posts").delete().eq("id", post.id);
-  if (error) return say("O'chirilmadi: " + error.message, "error");
+  if (error) return say("O'chirilmadi. Qayta urinib ko\'ring.", "error");
   say("Post o'chirildi.", "ok");
   loadPosts();
 }
@@ -161,7 +161,7 @@ const userList = document.getElementById("user-list");
 async function loadUsers() {
   // rpc: bazadagi funksiyani chaqirish (admin_list_users)
   const { data, error } = await db.rpc("admin_list_users");
-  if (error) return say("Foydalanuvchilarni yuklab bo'lmadi: " + error.message, "error");
+  if (error) return say("Foydalanuvchilarni yuklab bo'lmadi. Qayta urinib ko\'ring.", "error");
 
   userList.replaceChildren();
   data.forEach((user) => {
@@ -203,7 +203,7 @@ async function loadUsers() {
 async function changeRole(user, select) {
   const { error } = await db.rpc("set_user_role", { target: user.id, new_role: select.value });
   if (error) {
-    say("Rol o'zgarmadi: " + error.message, "error");
+    say("Rol o'zgarmadi. Qayta urinib ko\'ring.", "error");
     select.value = user.role;   // eski holatiga qaytaramiz
   } else {
     user.role = select.value;
@@ -214,7 +214,7 @@ async function changeRole(user, select) {
 async function deleteUser(user) {
   if (!confirm((user.username || user.email) + " butunlay o'chirilsinmi? Qaytarib bo'lmaydi.")) return;
   const { error } = await db.rpc("admin_delete_user", { target: user.id });
-  if (error) return say("O'chirilmadi: " + error.message, "error");
+  if (error) return say("O'chirilmadi. Qayta urinib ko\'ring.", "error");
   say("Foydalanuvchi o'chirildi.", "ok");
   loadUsers();
 }
@@ -229,7 +229,7 @@ async function loadAdminFiles() {
     .from("files")
     .select("id, title, path, size_bytes, created_at")
     .order("created_at", { ascending: false });
-  if (error) return say("Fayllarni yuklab bo'lmadi: " + error.message, "error");
+  if (error) return say("Fayllarni yuklab bo'lmadi. Qayta urinib ko\'ring.", "error");
 
   adminFileList.replaceChildren();
   if (data.length === 0) {
@@ -259,6 +259,14 @@ fileForm.addEventListener("submit", async (event) => {
   const file = f.file.files[0];
   if (!file) return;
 
+  // Xavfsizlik: faqat ruxsat berilgan turdagi fayllar (ro'yxat, "oq ro'yxat").
+  // .html, .svg, .js kabi fayllar ichida zararli kod bo'lishi mumkin, ularni olmaymiz.
+  // Asosiy tekshiruv Supabase'da ham bor (04-security.sql)
+  const allowed = ["pdf", "zip", "txt", "png", "jpg", "jpeg", "webp", "docx", "xlsx", "pptx", "mp3", "mp4"];
+  const ext = file.name.split(".").pop().toLowerCase();
+  if (!allowed.includes(ext)) return say("Bu turdagi faylni yuklab bo'lmaydi. Ruxsat: " + allowed.join(", "), "error");
+  if (file.size > 50 * 1024 * 1024) return say("Fayl 50 MB dan katta bo'lmasin.", "error");
+
   // Fayl nomidagi bo'sh joy va g'alati belgilarni almashtiramiz, oldiga vaqt qo'shamiz:
   // "Mening fayl.pdf" -> "1765000000000-Mening_fayl.pdf" (nomlar to'qnashmasin)
   const safeName = Date.now() + "-" + file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
@@ -270,7 +278,7 @@ fileForm.addEventListener("submit", async (event) => {
   const { error: upErr } = await db.storage.from("files").upload(safeName, file);
   if (upErr) {
     button.disabled = false;
-    return say("Fayl yuklanmadi: " + upErr.message, "error");
+    return say("Fayl yuklanmadi. Qayta urinib ko\'ring.", "error");
   }
 
   // 2) Fayl haqidagi ma'lumotni jadvalga yozamiz
@@ -283,7 +291,7 @@ fileForm.addEventListener("submit", async (event) => {
   button.disabled = false;
   if (error) {
     await db.storage.from("files").remove([safeName]);   // yarim qolgan faylni tozalaymiz
-    return say("Saqlanmadi: " + error.message, "error");
+    return say("Saqlanmadi. Qayta urinib ko\'ring.", "error");
   }
   fileForm.reset();
   say("Fayl yuklandi.", "ok");
@@ -293,9 +301,9 @@ fileForm.addEventListener("submit", async (event) => {
 async function deleteFile(file) {
   if (!confirm('"' + file.title + '" o\'chirilsinmi? Qaytarib bo\'lmaydi.')) return;
   const { error: stErr } = await db.storage.from("files").remove([file.path]);
-  if (stErr) return say("Fayl o'chirilmadi: " + stErr.message, "error");
+  if (stErr) return say("Fayl o'chirilmadi. Qayta urinib ko\'ring.", "error");
   const { error } = await db.from("files").delete().eq("id", file.id);
-  if (error) return say("Ma'lumot o'chirilmadi: " + error.message, "error");
+  if (error) return say("Ma'lumot o'chirilmadi. Qayta urinib ko\'ring.", "error");
   say("Fayl o'chirildi.", "ok");
   loadAdminFiles();
 }
@@ -310,7 +318,7 @@ async function loadMessages() {
     .from("messages")
     .select("id, name, email, body, is_read, created_at")
     .order("created_at", { ascending: false });
-  if (error) return say("Xabarlarni yuklab bo'lmadi: " + error.message, "error");
+  if (error) return say("Xabarlarni yuklab bo'lmadi. Qayta urinib ko\'ring.", "error");
 
   // Yorliqda o'qilmagan xabarlar sonini ko'rsatamiz: "Xabarlar (2)"
   const unread = data.filter((m) => !m.is_read).length;
@@ -345,7 +353,7 @@ async function loadMessages() {
     delBtn.addEventListener("click", async () => {
       if (!confirm("Xabar o'chirilsinmi?")) return;
       const { error: e } = await db.from("messages").delete().eq("id", m.id);
-      if (e) return say("O'chirilmadi: " + e.message, "error");
+      if (e) return say("O'chirilmadi. Qayta urinib ko\'ring.", "error");
       loadMessages();
     });
     actions.append(delBtn);

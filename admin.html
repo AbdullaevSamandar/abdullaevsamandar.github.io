@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <!-- Xavfsizlik: CSP (Content Security Policy) brauzerga faqat ruxsat berilgan joylardan
        kod, shrift va ma'lumot yuklashni aytadi. Begona skript sahifaga kirib ololmaydi -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://vvlugouumaiwvsxvilxc.supabase.co wss://vvlugouumaiwvsxvilxc.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://vvlugouumaiwvsxvilxc.supabase.co wss://vvlugouumaiwvsxvilxc.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <!-- Boshqa saytga o'tganda manzilimizning faqat domeni yuboriladi -->
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="robots" content="noindex">
@@ -66,7 +66,7 @@
             <input type="text" name="title" required maxlength="200">
           </label>
           <label>Matn
-            <textarea name="body" rows="8" required></textarea>
+            <textarea name="body" rows="8" required maxlength="20000"></textarea>
           </label>
           <label class="check">
             <input type="checkbox" name="published"> E'lon qilish (blogda hammaga ko'rinadi)
@@ -98,7 +98,7 @@
       <section class="admin-panel" id="panel-files" hidden>
         <form class="auth-form admin-form" id="file-form">
           <label>Fayl
-            <input type="file" name="file" required>
+            <input type="file" name="file" required accept=".pdf,.zip,.txt,.png,.jpg,.jpeg,.webp,.docx,.xlsx,.pptx,.mp3,.mp4">
           </label>
           <label>Nomi
             <input type="text" name="title" required maxlength="200">
