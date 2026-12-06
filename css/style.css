@@ -1015,3 +1015,67 @@ a.social-card:hover h3 { color: var(--accent); }
 .card-grid.grid-2 {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
 }
+
+
+/* ============================================
+   13. ZARRACHALAR EFFEKTI (bosh sahifa)
+   ============================================ */
+/* Effekt ishlaganda (body.has-particles) hero baland quti ichida "yopishib" turadi:
+   foydalanuvchi pastga aylantiradi, hero joyida qoladi, shakllar almashadi */
+.has-particles .hero-scroll {
+  height: 300vh;
+}
+
+.has-particles .hero {
+  position: sticky;
+  top: 72px;                          /* menyu ostida */
+  min-height: calc(100vh - 72px);
+}
+
+/* Kanvas hero'ning butun maydonini egallaydi va matn orqasida turadi.
+   pointer-events: none - unga bosib bo'lmaydi, tugmalar bemalol ishlaydi */
+.particles-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hero {
+  position: relative;                 /* kanvas shu bo'lim ichida joylashadi */
+  isolation: isolate;                 /* z-index: -1 hero foni orqasiga tushib ketmasin */
+}
+
+/* Effekt ishga tushganda eski "S" doirasi ko'rinmaydi, lekin joyi qoladi:
+   zarrachalar aynan shu joyda shakl yasaydi */
+.has-particles .hero-image {
+  visibility: hidden;
+}
+
+/* Shakl nomi: "01 / Salom" kabi */
+.hero-stage {
+  display: none;
+  margin-top: 28px;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+}
+
+.has-particles .hero-stage {
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .has-particles .hero-scroll {
+    height: 250vh;
+  }
+
+  .has-particles .hero {
+    top: 60px;
+    min-height: calc(100vh - 60px);
+    justify-content: center;
+  }
+}

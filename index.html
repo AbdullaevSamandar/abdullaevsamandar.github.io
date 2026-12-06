@@ -61,7 +61,13 @@
 
   <main>
     <!-- main: sahifaning asosiy mazmuni -->
+    <!-- hero-scroll: baland quti. Uning ichida hero ekranga "yopishib" turadi,
+         pastga aylantirganda esa zarrachalar bir shakldan boshqasiga o'tadi -->
+    <div class="hero-scroll">
     <section class="hero">
+      <!-- Zarrachalar chiziladigan maydon (kanvas). aria-hidden: faqat bezak,
+           ekran o'quvchi dasturlar uni o'tkazib yuboradi -->
+      <canvas class="particles-canvas" aria-hidden="true"></canvas>
       <!-- hero: saytga kirganda birinchi ko'rinadigan katta qism -->
       <div class="hero-text">
         <p class="terminal-line">$ whoami</p>
@@ -84,6 +90,9 @@
           <a href="projects.html" class="btn btn-primary" data-i18n="hero.projects">Loyihalarim</a>
           <a href="contact.html" class="btn btn-secondary" data-i18n="hero.contact">Bog'lanish</a>
         </div>
+
+        <!-- Hozir qaysi shakl ko'rinayotgani (JavaScript yozadi). Effekt ishlamasa, yashirin -->
+        <p class="hero-stage" aria-hidden="true"></p>
       </div>
 
       <div class="hero-image">
@@ -93,6 +102,7 @@
              shu qatorda avatar.svg ni avatar.png ga almashtirasiz -->
       </div>
     </section>
+    </div>
 
     <!-- ===== SO'NGGI LOYIHALAR ===== -->
     <section class="home-section">
@@ -163,6 +173,8 @@
   <script src="js/config.js"></script>
   <script src="js/main.js"></script>
   <script src="js/session.js"></script>
+  <script src="js/blog.js"></script>
+  <script src="js/particles.js"></script>
   <!-- JavaScript faylni ulaydi. Oxirida turadi, shunda sahifa tezroq ochiladi -->
 </body>
 </html>
