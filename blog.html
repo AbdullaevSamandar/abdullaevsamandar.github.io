@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Xavfsizlik: CSP (Content Security Policy) brauzerga faqat ruxsat berilgan joylardan
+       kod, shrift va ma'lumot yuklashni aytadi. Begona skript sahifaga kirib ololmaydi -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://vvlugouumaiwvsxvilxc.supabase.co wss://vvlugouumaiwvsxvilxc.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <!-- Boshqa saytga o'tganda manzilimizning faqat domeni yuboriladi -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Samandarning blogi: o'rganganlarim haqida yozuvlar">
+  <title>Samandar | Blog</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <!-- favicon: brauzer yorlig'idagi kichkina belgi -->
+  <!-- Google Fonts: Space Grotesk (sarlavha va matn) va JetBrains Mono (kod uslubidagi yozuvlar) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Hamma sahifalar bitta CSS faylni ishlatadi: dizayn bir xil bo'ladi -->
+</head>
+<body>
+
+  <!-- Menyu: bosh sahifadagi bilan bir xil. class="active" hozirgi sahifani belgilaydi -->
+  <header class="site-header">
+    <a href="index.html" class="logo">abdullaevs</a>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="index.html" data-i18n="nav.home">Bosh sahifa</a></li>
+        <li><a href="about.html" data-i18n="nav.about">Men haqimda</a></li>
+        <li><a href="projects.html" data-i18n="nav.projects">Loyihalar</a></li>
+        <li><a href="blog.html" class="active" data-i18n="nav.blog">Blog</a></li>
+        <li><a href="contact.html" data-i18n="nav.contact">Men bilan bog'lanish</a></li>
+        <li><a href="login.html" class="nav-login" data-i18n="nav.login">Kirish</a></li>
+      </ul>
+    </nav>
+    <button class="lang-btn" type="button" aria-label="Tilni almashtirish">
+      <span data-lang="uz">UZ</span> / <span data-lang="en">EN</span>
+    </button>
+    <!-- Til tugmasi: JavaScript bosilganda matnlarni o'zbekcha/inglizchaga almashtiradi -->
+
+    <button class="menu-toggle" type="button" aria-label="Menyuni ochish" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <!-- "Gamburger" tugma: faqat telefonda ko'rinadi, uch chiziq menyuni ochib-yopadi -->
+  </header>
+
+  <main class="page">
+    <h1 class="page-title" data-i18n="blog.title">Blog</h1>
+    <p class="page-lead" data-i18n="blog.lead">O'rgangan narsalarim haqida qisqa yozuvlar.</p>
+
+    <!-- Har bir maqola bitta card. Keyinchalik har biri uchun alohida sahifa yasaymiz -->
+    <div class="card-grid" data-posts>
+      <article class="card">
+        <p class="card-meta">6-dekabr, 2026</p>
+        <h3>Birinchi saytimni yasayapman</h3>
+        <p>HTML va CSS bilan noldan sayt yasashni qanday boshladim.</p>
+      </article>
+
+      <article class="card">
+        <p class="card-meta">Tez orada</p>
+        <h3>Linux'da birinchi qadamlar</h3>
+        <p>Terminalda eng kerakli 10 ta buyruq.</p>
+      </article>
+
+      <article class="card">
+        <p class="card-meta">Tez orada</p>
+        <h3>Kuchli parol qanday bo'ladi?</h3>
+        <p>Kiberxavfsizlikning eng oddiy qoidasi haqida.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Samandar. <span data-i18n="footer.rights">Barcha huquqlar himoyalangan.</span></p>
+    <p><a href="https://github.com/mrsamandardev" target="_blank" rel="noopener">GitHub</a></p>
+  </footer>
+
+  <!-- Supabase: kim kirganini bilish uchun (menyudagi Kirish/Chiqish/Admin) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/session.js"></script>
+  <script src="js/blog.js"></script>
+</body>
+</html>

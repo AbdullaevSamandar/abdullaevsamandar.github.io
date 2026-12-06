@@ -1,0 +1,1017 @@
+/* ============================================
+   1. RANGLAR VA O'ZGARUVCHILAR
+   Bir joyda saqlaymiz: rangni almashtirsangiz, butun saytda o'zgaradi
+   ============================================ */
+:root {
+  --bg: #0b0f14;            /* asosiy fon: juda to'q ko'k-qora */
+  --bg-card: #121821;       /* kartalar va tugmalar foni */
+  --text: #e6edf3;          /* asosiy matn rangi: och kulrang-oq */
+  --text-muted: #8b98a5;    /* ikkinchi darajali matn */
+  --accent: #22d3a6;        /* asosiy urg'u rangi: "hacker" yashil */
+  --accent-dark: #16a37f;   /* tugma ustiga kelganda */
+  --border: #1f2a36;        /* chiziqlar rangi */
+  --font: "Space Grotesk", "Segoe UI", system-ui, sans-serif;   /* asosiy shrift (Google Fonts) */
+  --font-mono: "JetBrains Mono", "Consolas", monospace;       /* terminal shrifti */
+}
+
+/* ============================================
+   2. UMUMIY QOIDALAR
+   ============================================ */
+* {
+  margin: 0;               /* brauzerning o'z bo'shliqlarini olib tashlaymiz */
+  padding: 0;
+  box-sizing: border-box;  /* o'lcham hisoblashni osonlashtiradi */
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.6;        /* qatorlar orasi: o'qish oson bo'ladi */
+  min-height: 100vh;       /* sahifa kamida ekran balandligida */
+  display: flex;
+  flex-direction: column;  /* header, main, footer ustma-ust */
+}
+
+a {
+  color: inherit;          /* havolalar ko'k emas, matn rangida */
+  text-decoration: none;   /* tagidagi chiziqni olib tashlaymiz */
+}
+
+/* ============================================
+   3. TEPADAGI MENYU (header)
+   ============================================ */
+.site-header {
+  display: flex;                    /* elementlarni bir qatorga tizadi */
+  align-items: center;              /* vertikal markazga */
+  justify-content: space-between;   /* logo chapda, tugma o'ngda */
+  gap: 24px;
+  padding: 20px 6%;
+  border-bottom: 1px solid var(--border);
+  position: sticky;                 /* pastga tushganda ham tepada qoladi */
+  top: 0;
+  background: rgba(11, 15, 20, 0.85);
+  backdrop-filter: blur(8px);       /* orqasini xira qiladi (shisha effekti) */
+  z-index: 10;
+}
+
+.logo {
+  font-family: var(--font-mono);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.main-nav ul {
+  display: flex;
+  gap: 28px;
+  list-style: none;        /* ro'yxat nuqtalarini olib tashlaymiz */
+}
+
+.main-nav a {
+  white-space: nowrap;     /* "Bosh sahifa" ikki qatorga bo'linib ketmasin */
+  color: var(--text-muted);
+  transition: color 0.2s;  /* rang silliq o'zgaradi */
+}
+
+.main-nav a:hover {
+  color: var(--accent);    /* sichqoncha ustiga kelganda yashil */
+}
+
+.lang-btn {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;         /* sichqoncha "qo'l" ko'rinishiga o'tadi */
+  font-family: var(--font-mono);
+}
+
+.lang-btn:hover {
+  border-color: var(--accent);
+}
+
+.lang-btn span {
+  color: var(--text-muted);
+}
+
+.lang-btn span.active {
+  color: var(--accent);    /* tanlangan til yashil */
+}
+
+/* Gamburger tugma: kompyuterda yashirin, faqat telefonda chiqadi */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  display: block;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+/* Menyu ochilganda uch chiziq "X" belgisiga aylanadi */
+.menu-toggle.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.menu-toggle.open span:nth-child(2) {
+  opacity: 0;
+}
+.menu-toggle.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Terminal qatoridagi miltillovchi kursor */
+.cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  margin-left: 4px;
+  vertical-align: text-bottom;
+  background: var(--accent);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }      /* yarim vaqt ko'rinmaydi: miltillaydi */
+}
+
+/* Silliq paydo bo'lish: JavaScript "reveal" va "visible" klasslarini qo'shadi */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);   /* biroz pastda turadi */
+  transition: opacity 0.7s ease, transform 0.7s ease, border-color 0.2s;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;               /* o'z joyiga ko'tariladi */
+}
+
+.card.reveal.visible:hover {
+  transform: translateY(-4px);   /* hover effekti saqlanib qolsin */
+}
+
+/* ============================================
+   4. HERO (katta kirish qismi)
+   ============================================ */
+main {
+  flex: 1;                 /* footer doim pastda turishi uchun */
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+  padding: 100px 6%;
+  max-width: 1200px;
+  margin: 0 auto;          /* markazga joylaydi */
+}
+
+.terminal-line {
+  font-family: var(--font-mono);
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.8rem); /* ekranga qarab kattalashadi/kichrayadi */
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+
+.hero-subtitle {
+  font-size: 1.3rem;
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+
+.hero-intro {
+  color: var(--text-muted);
+  max-width: 520px;        /* matn juda uzun qator bo'lib ketmasin */
+  margin-bottom: 32px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;         /* joy yetmasa keyingi qatorga o'tadi */
+}
+
+/* Tugmalar */
+.btn {
+  display: inline-block;
+  padding: 12px 26px;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px); /* ozgina tepaga ko'tariladi */
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.btn-primary:hover {
+  background: var(--accent-dark);
+}
+
+.btn-secondary {
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+
+/* Rasm: doira shaklidagi "ramka". Rasm hali yo'q bo'lsa ham doira ko'rinadi */
+.hero-image {
+  flex-shrink: 0;               /* joy tor bo'lsa ham doira siqilmaydi */
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;           /* dumaloq */
+  overflow: hidden;             /* doiradan chiqqan qismini yashiradi */
+  background: var(--bg-card);
+  border: 3px solid var(--accent);
+  box-shadow: 0 0 40px rgba(34, 211, 166, 0.25); /* yashil nur */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--text-muted);     /* alt matn rangi */
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;            /* rasm cho'zilmaydi, doirani to'ldiradi */
+}
+
+/* Hozir ochiq turgan sahifaning menyu bandi yashil bo'ladi */
+.main-nav a.active {
+  color: var(--accent);
+}
+
+/* ============================================
+   4b. ICHKI SAHIFALAR (Men haqimda, Loyihalar, Blog, Kontakt)
+   ============================================ */
+.page {
+  width: 100%;              /* har bir sahifada kenglik bir xil bo'lsin */
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 72px 6%;
+}
+
+.page-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 12px;
+}
+
+.page-lead {
+  color: var(--text-muted);
+  max-width: 640px;
+  margin-bottom: 48px;
+}
+
+.section-title {
+  font-size: 1.4rem;
+  margin: 40px 0 16px;
+  color: var(--accent);
+  font-family: var(--font-mono);
+}
+
+/* Kartalar to'ri: ekran kengligiga qarab ustunlar soni o'zi moslashadi */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.card:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);  /* ustiga kelganda ozgina ko'tariladi */
+}
+
+.card h3 {
+  margin-bottom: 8px;
+}
+
+.card p {
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.card-meta {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--accent);
+}
+
+/* Teglar (masalan: HTML, CSS, Python) */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+}
+
+.tags li {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;         /* to'liq yumaloq chetlar */
+  color: var(--text-muted);
+}
+
+/* Matnli bo'limlar */
+.prose p {
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  max-width: 700px;
+}
+
+/* Kontakt formasi */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 560px;
+}
+
+.contact-form label {
+  font-size: 0.95rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font: inherit;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--accent);  /* yozayotgan maydon yashil bo'ladi */
+}
+
+.contact-form button {
+  align-self: flex-start;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+
+.contact-links {
+  list-style: none;
+  margin-top: 40px;
+}
+
+.contact-links li {
+  margin-bottom: 8px;
+  color: var(--text-muted);
+}
+
+.contact-links a {
+  color: var(--accent);
+}
+
+/* ============================================
+   5. FOOTER (pastki qism)
+   ============================================ */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 24px 6%;
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.site-footer a:hover {
+  color: var(--accent);
+}
+
+/* ============================================
+   6. TELEFON UCHUN (ekran 768px dan tor bo'lsa)
+   ============================================ */
+@media (max-width: 768px) {
+  .site-header {
+    flex-wrap: wrap;            /* menyu keyingi qatorga tushadi */
+  }
+
+  .menu-toggle {
+    display: flex;              /* telefonda gamburger ko'rinadi */
+  }
+
+  .lang-btn {
+    margin-left: auto;          /* til tugmasi va gamburger o'ng tomonda */
+  }
+
+  .main-nav {
+    order: 3;                   /* menyuni eng pastga o'tkazamiz */
+    width: 100%;
+    display: none;              /* boshida yopiq */
+  }
+
+  .main-nav.open {
+    display: block;             /* gamburger bosilganda ochiladi */
+  }
+
+  .main-nav ul {
+    flex-direction: column;     /* bandlar ustma-ust */
+    gap: 4px;
+    padding-top: 12px;
+  }
+
+  .main-nav a {
+    display: block;
+    padding: 10px 0;            /* barmoq bilan bosish oson bo'lsin */
+  }
+
+  .hero {
+    flex-direction: column-reverse; /* rasm tepada, matn pastda */
+    text-align: center;
+    padding: 48px 6%;
+  }
+
+  .hero-intro {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .hero-image {
+    width: 200px;
+    height: 200px;
+  }
+
+  .site-footer {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+/* ============================================
+   7. HARAKATNI KAMAYTIRISH
+   Kompyuterda "animatsiyalarni kamaytirish" yoqilgan bo'lsa, harakat o'chadi
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Kontakt formasi ostidagi ogohlantirish matni */
+.form-note {
+  color: var(--accent);
+  font-size: 0.95rem;
+}
+
+/* ============================================
+   8. KIRISH SAHIFASI (login.html)
+   ============================================ */
+.auth-page {
+  display: flex;
+  justify-content: center;     /* kartani markazga qo'yadi */
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.auth-tab {
+  flex: 1;
+  padding: 10px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.auth-tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);   /* tanlangan yorliq ostida yashil chiziq */
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.auth-form label {
+  font-size: 0.95rem;
+}
+
+.auth-form input {
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font: inherit;
+}
+
+.auth-form input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.auth-form button,
+.auth-oauth {
+  width: 100%;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+}
+
+.auth-oauth {
+  border: 1px solid var(--accent);
+  background: transparent;
+}
+
+/* "yoki" yozuvi ikki chiziq orasida */
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.auth-message {
+  margin-top: 16px;
+  font-size: 0.95rem;
+  min-height: 1.5em;
+}
+
+.auth-message.error { color: #ff6b6b; }   /* xato: qizil */
+.auth-message.ok    { color: var(--accent); }
+
+@media (max-width: 768px) {
+  .auth-card { padding: 24px 20px; }
+}
+
+/* hidden atributi har doim ishlasin (display: flex uni bekor qilib qo'ymasin) */
+[hidden] { display: none !important; }
+
+/* ============================================
+   9. ADMIN PANEL
+   ============================================ */
+.admin-gate {
+  color: var(--text-muted);
+}
+
+.admin-gate a { color: var(--accent); }
+
+.admin-form {
+  max-width: 720px;
+  margin-bottom: 16px;
+}
+
+.admin-form textarea,
+.admin-select {
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font: inherit;
+  resize: vertical;              /* faqat balandligini o'zgartirsa bo'ladi */
+}
+
+.admin-select {
+  width: auto;
+  margin: 0;
+  padding: 6px 10px;
+}
+
+.admin-form .check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-form .check input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);   /* belgi katakchasi yashil */
+}
+
+.admin-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.admin-actions .btn { width: auto; }
+
+.admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.admin-row-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.admin-row-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Kichik tugmalar (Tahrirlash, O'chirish) */
+.btn-small {
+  padding: 6px 12px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.btn-small:hover { border-color: var(--accent); }
+.btn-small.danger:hover { border-color: #ff6b6b; color: #ff6b6b; }
+.btn-small:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.scroll { overflow-x: auto; }
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;     /* katakchalar orasidagi bo'shliqni olib tashlaydi */
+  font-size: 0.95rem;
+}
+
+.admin-table th,
+.admin-table td {
+  text-align: left;
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.admin-table th {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Blog postining matni: yangi qatorlar saqlanadi */
+.post-body {
+  white-space: pre-line;
+}
+
+@media (max-width: 768px) {
+  .admin-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ============================================
+   10. KICHIK SAYQALLAR (dizayn tekshiruvidan keyin)
+   ============================================ */
+
+/* Klaviatura bilan yurganda (Tab tugmasi) qayerda turganingiz aniq ko'rinsin */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Til tugmasidagi "/" belgisi ham kulrang bo'lsin */
+.lang-btn {
+  color: var(--text-muted);
+}
+
+/* Menyudagi "Kirish" alohida, tugmaga o'xshab tursin */
+.main-nav a.nav-login {
+  padding: 4px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  color: var(--accent);
+}
+
+.main-nav a.nav-login:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+@media (max-width: 768px) {
+  .main-nav a.nav-login {
+    display: inline-block;
+    margin-top: 6px;
+  }
+}
+
+/* ============================================
+   11. BOSH SAHIFA BO'LIMLARI VA KONTAKT KARTALARI
+   ============================================ */
+.hero {
+  padding-bottom: 48px;          /* kirish qismi bilan bo'limlar orasini qisqartiramiz */
+}
+
+.home-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 6% 56px;
+}
+
+/* Bo'lim sarlavhasi chapda, "Hammasini ko'rish" o'ngda */
+.home-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.home-section-head .section-title {
+  margin: 0;
+}
+
+.see-all {
+  color: var(--text-muted);
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.see-all:hover { color: var(--accent); }
+
+/* Sarlavhalar Space Grotesk'da biroz zichroq chiroyli ko'rinadi */
+h1, h2, h3 {
+  letter-spacing: -0.02em;
+}
+
+/* Kontakt: chapda forma, o'ngda kartalar */
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.contact-layout .contact-form {
+  max-width: none;
+}
+
+.contact-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-card {
+  display: block;
+}
+
+.contact-card p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .contact-layout {
+    grid-template-columns: 1fr;   /* telefonda bitta ustun */
+  }
+  .home-section {
+    padding-bottom: 40px;
+  }
+}
+
+/* Spam tuzog'i: ekrandan tashqariga yashiramiz (display:none ni ba'zi robotlar sezadi) */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* ============================================
+   12. IZOHLAR, FAYLLAR, XABARLAR
+   ============================================ */
+.post-full {
+  margin: 24px 0 48px;
+}
+
+.post-full .post-body {
+  color: var(--text);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  max-width: 720px;
+}
+
+.card h3 a:hover { color: var(--accent); }
+
+.comment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 720px;
+  margin-bottom: 8px;
+}
+
+.comment-form textarea,
+.admin-form input[type=file] {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font: inherit;
+  resize: vertical;
+}
+
+.comment-form button { align-self: flex-start; border: none; cursor: pointer; font: inherit; font-weight: 600; }
+
+.comment-login, .file-desc { color: var(--text-muted); }
+.comment-login a { color: var(--accent); }
+
+.comment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 720px;
+}
+
+.comment {
+  padding: 16px 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+/* Muallif (admin) izohi yashil chiziq bilan ajralib turadi */
+.comment-author {
+  border-left: 3px solid var(--accent);
+}
+
+.comment-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.badge {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.comment-body, .message-body {
+  white-space: pre-line;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;       /* uzun so'zlar qutidan chiqib ketmasin */
+}
+
+.comment-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.comment-actions:empty { display: none; }
+
+.replies {
+  margin-top: 12px;
+  margin-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.replies:empty { display: none; }
+
+.reply-form { margin-top: 12px; }
+
+.btn-download { border: none; cursor: pointer; font: inherit; font-weight: 600; flex-shrink: 0; }
+
+.message-row.unread { border-color: var(--accent); }
+.message-row .admin-row-info { min-width: 0; }
+
+.admin-tabs { flex-wrap: wrap; }
+
+/* Menyu bandlari ko'paydi (Fayllar, Admin), shuning uchun planshet va kichik
+   noutbuklarda ham gamburger menyuga o'tamiz */
+@media (max-width: 1100px) {
+  .site-header { flex-wrap: wrap; }
+  .menu-toggle { display: flex; }
+  .lang-btn { margin-left: auto; }
+  .main-nav { order: 3; width: 100%; display: none; }
+  .main-nav.open { display: block; }
+  .main-nav ul { flex-direction: column; gap: 4px; padding-top: 12px; }
+  .main-nav a { display: block; padding: 10px 0; }
+  .main-nav a.nav-login { display: inline-block; margin-top: 6px; }
+}
+
+/* Ijtimoiy tarmoqlar kartalari (Men haqimda sahifasi) */
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));   /* 4 ta karta bir qatorga sig'sin */
+  gap: 16px;
+}
+
+.social-card { display: block; }
+.social-card h3 { margin-bottom: 0; font-size: 1.05rem; overflow-wrap: anywhere; }
+.social-card .card-meta { margin-bottom: 6px; }
+a.social-card:hover h3 { color: var(--accent); }
+
+/* Hali tayyor bo'lmagan kartalar xiraroq */
+.social-card.soon { opacity: 0.55; }
+.social-card.soon:hover { transform: none; border-color: var(--border); }
+
+/* 4 ta qiziqish kartasi: 3+1 emas, 2x2 chiroyli turadi */
+.card-grid.grid-2 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}

@@ -1,0 +1,6 @@
+# Git'ga yuklanmaydigan fayllar
+.vscode/
+Thumbs.db
+.DS_Store
+*.log
+.env

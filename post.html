@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Xavfsizlik: CSP (Content Security Policy) brauzerga faqat ruxsat berilgan joylardan
+       kod, shrift va ma'lumot yuklashni aytadi. Begona skript sahifaga kirib ololmaydi -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://vvlugouumaiwvsxvilxc.supabase.co wss://vvlugouumaiwvsxvilxc.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <!-- Boshqa saytga o'tganda manzilimizning faqat domeni yuboriladi -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Samandarning blogidagi maqola">
+  <title>Samandar | Blog</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo">abdullaevs</a>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="index.html" data-i18n="nav.home">Bosh sahifa</a></li>
+        <li><a href="about.html" data-i18n="nav.about">Men haqimda</a></li>
+        <li><a href="projects.html" data-i18n="nav.projects">Loyihalar</a></li>
+        <li><a href="blog.html" class="active" data-i18n="nav.blog">Blog</a></li>
+        <li><a href="contact.html" data-i18n="nav.contact">Men bilan bog'lanish</a></li>
+        <li><a href="login.html" class="nav-login" data-i18n="nav.login">Kirish</a></li>
+      </ul>
+    </nav>
+    <button class="lang-btn" type="button" aria-label="Tilni almashtirish">
+      <span data-lang="uz">UZ</span> / <span data-lang="en">EN</span>
+    </button>
+    <button class="menu-toggle" type="button" aria-label="Menyuni ochish" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- Bitta maqola sahifasi. Qaysi maqola ekanini manzildagi ?id=5 kabi raqam aytadi -->
+  <main class="page post-page">
+    <a href="blog.html" class="see-all">← Blogga qaytish</a>
+
+    <article class="post-full">
+      <p class="card-meta" id="post-date"></p>
+      <h1 class="page-title" id="post-title">Yuklanyapti...</h1>
+      <div class="post-body" id="post-body"></div>
+    </article>
+
+    <!-- ===== IZOHLAR ===== -->
+    <section class="comments" id="comments" hidden>
+      <h2 class="section-title">// Izohlar</h2>
+
+      <!-- Kirgan bo'lsa forma, kirmagan bo'lsa "kiring" yozuvi ko'rinadi -->
+      <form class="comment-form" id="comment-form" hidden>
+        <textarea name="body" rows="3" maxlength="2000" required placeholder="Izohingizni yozing..."></textarea>
+        <button type="submit" class="btn btn-primary">Yuborish</button>
+      </form>
+      <p class="comment-login" id="comment-login" hidden>
+        Izoh yozish uchun <a href="login.html">kiring</a>.
+      </p>
+
+      <p class="auth-message" id="comment-msg" role="status"></p>
+      <div class="comment-list" id="comment-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Samandar. <span data-i18n="footer.rights">Barcha huquqlar himoyalangan.</span></p>
+    <p><a href="https://github.com/mrsamandardev" target="_blank" rel="noopener">GitHub</a></p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/session.js"></script>
+  <script src="js/post.js"></script>
+</body>
+</html>

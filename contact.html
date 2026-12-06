@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Xavfsizlik: CSP (Content Security Policy) brauzerga faqat ruxsat berilgan joylardan
+       kod, shrift va ma'lumot yuklashni aytadi. Begona skript sahifaga kirib ololmaydi -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://vvlugouumaiwvsxvilxc.supabase.co wss://vvlugouumaiwvsxvilxc.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <!-- Boshqa saytga o'tganda manzilimizning faqat domeni yuboriladi -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Samandar bilan bog'lanish">
+  <title>Samandar | Men bilan bog'lanish</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <!-- favicon: brauzer yorlig'idagi kichkina belgi -->
+  <!-- Google Fonts: Space Grotesk (sarlavha va matn) va JetBrains Mono (kod uslubidagi yozuvlar) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Hamma sahifalar bitta CSS faylni ishlatadi: dizayn bir xil bo'ladi -->
+</head>
+<body>
+
+  <!-- Menyu: bosh sahifadagi bilan bir xil. class="active" hozirgi sahifani belgilaydi -->
+  <header class="site-header">
+    <a href="index.html" class="logo">abdullaevs</a>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="index.html" data-i18n="nav.home">Bosh sahifa</a></li>
+        <li><a href="about.html" data-i18n="nav.about">Men haqimda</a></li>
+        <li><a href="projects.html" data-i18n="nav.projects">Loyihalar</a></li>
+        <li><a href="blog.html" data-i18n="nav.blog">Blog</a></li>
+        <li><a href="contact.html" class="active" data-i18n="nav.contact">Men bilan bog'lanish</a></li>
+        <li><a href="login.html" class="nav-login" data-i18n="nav.login">Kirish</a></li>
+      </ul>
+    </nav>
+    <button class="lang-btn" type="button" aria-label="Tilni almashtirish">
+      <span data-lang="uz">UZ</span> / <span data-lang="en">EN</span>
+    </button>
+    <!-- Til tugmasi: JavaScript bosilganda matnlarni o'zbekcha/inglizchaga almashtiradi -->
+
+    <button class="menu-toggle" type="button" aria-label="Menyuni ochish" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <!-- "Gamburger" tugma: faqat telefonda ko'rinadi, uch chiziq menyuni ochib-yopadi -->
+  </header>
+
+  <main class="page">
+    <h1 class="page-title" data-i18n="contact.title">Men bilan bog'lanish</h1>
+    <p class="page-lead" data-i18n="contact.lead">Savol yoki taklif bo'lsa, yozing. Tez orada javob beraman.</p>
+
+    <!-- contact-layout: ikki ustun. Chapda forma, o'ngda aloqa kartalari.
+         Telefonda ustma-ust tushadi -->
+    <div class="contact-layout">
+
+    <!-- form: xabar yuborish formasi. Xabar Supabase bazasiga yoziladi -->
+    <form class="contact-form">
+      <label>Ismingiz
+        <input type="text" name="name" placeholder="Ismingiz" required>
+        <!-- required: bo'sh qoldirib bo'lmaydi -->
+      </label>
+
+      <label>Email
+        <input type="email" name="email" placeholder="email@misol.uz" required>
+        <!-- type="email": brauzer email to'g'ri yozilganini tekshiradi -->
+      </label>
+
+      <label>Xabar
+        <textarea name="message" rows="5" placeholder="Xabaringiz..." required></textarea>
+      </label>
+
+      <!-- Spam-robotlar uchun tuzoq: odamga ko'rinmaydi. To'ldirilsa, xabar yuborilmaydi -->
+      <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <button type="submit" class="btn btn-primary">Yuborish</button>
+    </form>
+
+    <!-- Boshqa aloqa yo'llari. Shaxsiy ma'lumotni (telefon raqam) bu yerga yozmaslik ma'qul -->
+    <aside class="contact-cards">
+      <!-- aside: asosiy mazmun yonidagi qo'shimcha qism -->
+      <a class="card contact-card" href="https://github.com/mrsamandardev" target="_blank" rel="noopener">
+        <p class="card-meta">GitHub</p>
+        <h3>mrsamandardev</h3>
+        <p>Kodlarim va loyihalarim shu yerda.</p>
+      </a>
+
+      <a class="card contact-card" href="https://www.instagram.com/_mr.samandar/" target="_blank" rel="noopener">
+        <p class="card-meta">Instagram</p>
+        <h3>@_mr.samandar</h3>
+        <p>Kundalik hayotim va ijodim.</p>
+      </a>
+
+      <!-- Telegram: eng tez javob shu yerda -->
+      <a class="card contact-card" href="https://t.me/mrsamandar1" target="_blank" rel="noopener">
+        <p class="card-meta">Telegram</p>
+        <h3>@mrsamandar1</h3>
+        <p>Eng tez javob shu yerda.</p>
+      </a>
+    </aside>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Samandar. <span data-i18n="footer.rights">Barcha huquqlar himoyalangan.</span></p>
+    <p><a href="https://github.com/mrsamandardev" target="_blank" rel="noopener">GitHub</a></p>
+  </footer>
+
+  <!-- Supabase: kim kirganini bilish uchun (menyudagi Kirish/Chiqish/Admin) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/session.js"></script>
+</body>
+</html>

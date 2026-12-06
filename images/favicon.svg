@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Favicon: brauzer yorlig'ida (tab) ko'rinadigan kichkina belgi -->
+  <rect width="64" height="64" rx="14" fill="#0b0f14"/>
+  <text x="32" y="33" text-anchor="middle" dominant-baseline="central"
+        font-family="Consolas, monospace" font-size="38" font-weight="700" fill="#22d3a6">S</text>
+</svg>

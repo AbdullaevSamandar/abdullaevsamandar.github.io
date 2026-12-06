@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Xavfsizlik: CSP (Content Security Policy) brauzerga faqat ruxsat berilgan joylardan
+       kod, shrift va ma'lumot yuklashni aytadi. Begona skript sahifaga kirib ololmaydi -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://vvlugouumaiwvsxvilxc.supabase.co wss://vvlugouumaiwvsxvilxc.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <!-- Boshqa saytga o'tganda manzilimizning faqat domeni yuboriladi -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex">
+  <!-- noindex: Google bu sahifani qidiruvga qo'shmasin -->
+  <title>Samandar | Admin panel</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <!-- Google Fonts: Space Grotesk (sarlavha va matn) va JetBrains Mono (kod uslubidagi yozuvlar) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo">abdullaevs</a>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="index.html" data-i18n="nav.home">Bosh sahifa</a></li>
+        <li><a href="about.html" data-i18n="nav.about">Men haqimda</a></li>
+        <li><a href="projects.html" data-i18n="nav.projects">Loyihalar</a></li>
+        <li><a href="blog.html" data-i18n="nav.blog">Blog</a></li>
+        <li><a href="contact.html" data-i18n="nav.contact">Men bilan bog'lanish</a></li>
+        <li><a href="login.html" class="nav-login" data-i18n="nav.login">Kirish</a></li>
+      </ul>
+    </nav>
+    <button class="lang-btn" type="button" aria-label="Tilni almashtirish">
+      <span data-lang="uz">UZ</span> / <span data-lang="en">EN</span>
+    </button>
+    <button class="menu-toggle" type="button" aria-label="Menyuni ochish" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main class="page admin-page">
+    <h1 class="page-title">Admin panel</h1>
+
+    <!-- Ruxsat tekshirilguncha va ruxsat bo'lmasa shu yozuv ko'rinadi -->
+    <p class="admin-gate">Tekshirilyapti...</p>
+
+    <!-- Admin bo'lsa, shu qism ochiladi (boshida yashirin).
+         Eslatma: yashirish faqat qulaylik uchun. Haqiqiy himoya bazadagi RLS qoidalarida -->
+    <div class="admin-area" hidden>
+
+      <div class="auth-tabs admin-tabs" role="tablist">
+        <button type="button" class="auth-tab active" data-tab="posts">Postlar</button>
+        <button type="button" class="auth-tab" data-tab="users">Foydalanuvchilar</button>
+        <button type="button" class="auth-tab" data-tab="files">Fayllar</button>
+        <button type="button" class="auth-tab" data-tab="messages">Xabarlar</button>
+      </div>
+
+      <!-- ===== POSTLAR ===== -->
+      <section class="admin-panel" id="panel-posts">
+        <form class="auth-form admin-form" id="post-form">
+          <input type="hidden" name="post_id">
+          <!-- hidden: ko'rinmaydigan maydon. Tahrirlayotgan postning raqamini saqlaydi -->
+          <label>Sarlavha
+            <input type="text" name="title" required maxlength="200">
+          </label>
+          <label>Matn
+            <textarea name="body" rows="8" required></textarea>
+          </label>
+          <label class="check">
+            <input type="checkbox" name="published"> E'lon qilish (blogda hammaga ko'rinadi)
+          </label>
+          <div class="admin-actions">
+            <button type="submit" class="btn btn-primary">Saqlash</button>
+            <button type="button" class="btn btn-secondary" id="post-cancel" hidden>Bekor qilish</button>
+          </div>
+        </form>
+
+        <h2 class="section-title">// Barcha postlar</h2>
+        <div class="admin-list" id="post-list"></div>
+      </section>
+
+      <!-- ===== FOYDALANUVCHILAR ===== -->
+      <section class="admin-panel" id="panel-users" hidden>
+        <div class="scroll">
+          <!-- scroll: telefonda jadval sig'masa, yonga suriladi -->
+          <table class="admin-table">
+            <thead>
+              <tr><th>Username</th><th>Email</th><th>Rol</th><th>Sana</th><th></th></tr>
+            </thead>
+            <tbody id="user-list"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ===== FAYLLAR ===== -->
+      <section class="admin-panel" id="panel-files" hidden>
+        <form class="auth-form admin-form" id="file-form">
+          <label>Fayl
+            <input type="file" name="file" required>
+          </label>
+          <label>Nomi
+            <input type="text" name="title" required maxlength="200">
+          </label>
+          <label>Qisqa tavsif (ixtiyoriy)
+            <input type="text" name="description" maxlength="300">
+          </label>
+          <div class="admin-actions">
+            <button type="submit" class="btn btn-primary">Yuklash</button>
+          </div>
+        </form>
+        <h2 class="section-title">// Yuklangan fayllar</h2>
+        <div class="admin-list" id="admin-file-list"></div>
+      </section>
+
+      <!-- ===== KONTAKT XABARLARI ===== -->
+      <section class="admin-panel" id="panel-messages" hidden>
+        <div class="admin-list" id="message-list"></div>
+      </section>
+
+      <p class="auth-message admin-message" role="status"></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Samandar. <span data-i18n="footer.rights">Barcha huquqlar himoyalangan.</span></p>
+    <p><a href="https://github.com/mrsamandardev" target="_blank" rel="noopener">GitHub</a></p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/session.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

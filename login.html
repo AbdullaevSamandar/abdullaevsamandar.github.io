@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Xavfsizlik: CSP (Content Security Policy) brauzerga faqat ruxsat berilgan joylardan
+       kod, shrift va ma'lumot yuklashni aytadi. Begona skript sahifaga kirib ololmaydi -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://vvlugouumaiwvsxvilxc.supabase.co wss://vvlugouumaiwvsxvilxc.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <!-- Boshqa saytga o'tganda manzilimizning faqat domeni yuboriladi -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Samandar saytiga kirish yoki ro'yxatdan o'tish">
+  <title>Samandar | Kirish</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <!-- Google Fonts: Space Grotesk (sarlavha va matn) va JetBrains Mono (kod uslubidagi yozuvlar) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo">abdullaevs</a>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="index.html" data-i18n="nav.home">Bosh sahifa</a></li>
+        <li><a href="about.html" data-i18n="nav.about">Men haqimda</a></li>
+        <li><a href="projects.html" data-i18n="nav.projects">Loyihalar</a></li>
+        <li><a href="blog.html" data-i18n="nav.blog">Blog</a></li>
+        <li><a href="contact.html" data-i18n="nav.contact">Men bilan bog'lanish</a></li>
+        <li><a href="login.html" class="active nav-login" data-i18n="nav.login">Kirish</a></li>
+      </ul>
+    </nav>
+    <button class="lang-btn" type="button" aria-label="Tilni almashtirish">
+      <span data-lang="uz">UZ</span> / <span data-lang="en">EN</span>
+    </button>
+    <button class="menu-toggle" type="button" aria-label="Menyuni ochish" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main class="page auth-page">
+    <div class="auth-card">
+
+      <!-- Ikki "yorliq" (tab): Kirish va Ro'yxatdan o'tish. JavaScript qaysi biri ko'rinishini boshqaradi -->
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" data-tab="login" role="tab">Kirish</button>
+        <button type="button" class="auth-tab" data-tab="register" role="tab">Ro'yxatdan o'tish</button>
+      </div>
+
+      <!-- ===== KIRISH FORMASI ===== -->
+      <form class="auth-form" id="login-form">
+        <label>Email
+          <input type="email" name="email" autocomplete="email" required>
+        </label>
+        <label>Parol
+          <input type="password" name="password" autocomplete="current-password" required minlength="8">
+          <!-- type="password": yozilgan harflar nuqta bo'lib ko'rinadi -->
+        </label>
+        <button type="submit" class="btn btn-primary">Kirish</button>
+      </form>
+
+      <!-- ===== RO'YXATDAN O'TISH FORMASI (boshida yashirin) ===== -->
+      <form class="auth-form" id="register-form" hidden>
+        <label>Username
+          <input type="text" name="username" autocomplete="username" required
+                 minlength="3" maxlength="20" pattern="[a-zA-Z0-9_]+">
+          <!-- pattern: faqat lotin harflari, raqam va _ belgisiga ruxsat -->
+        </label>
+        <label>Email
+          <input type="email" name="email" autocomplete="email" required>
+        </label>
+        <label>Parol (kamida 8 ta belgi)
+          <input type="password" name="password" autocomplete="new-password" required minlength="8">
+          <!-- autocomplete="new-password": brauzer kuchli parol taklif qiladi -->
+        </label>
+        <button type="submit" class="btn btn-primary">Ro'yxatdan o'tish</button>
+      </form>
+
+      <!-- Boshqa usullar: bir tugma bilan kirish -->
+      <div class="auth-divider"><span>yoki</span></div>
+      <button type="button" class="btn btn-secondary auth-oauth" data-provider="github">GitHub orqali kirish</button>
+
+      <!-- Xabarlar shu yerda chiqadi (xato yoki muvaffaqiyat) -->
+      <p class="auth-message" role="status"></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Samandar. <span data-i18n="footer.rights">Barcha huquqlar himoyalangan.</span></p>
+    <p><a href="https://github.com/mrsamandardev" target="_blank" rel="noopener">GitHub</a></p>
+  </footer>
+
+  <!-- Supabase kutubxonasi: login va baza bilan ishlash uchun tayyor kod (internetdan yuklanadi) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
+  <!-- config.js: Supabase manzili va ochiq kaliti. auth.js: kirish logikasi -->
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/session.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
