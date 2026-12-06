@@ -1056,3 +1056,28 @@ a.social-card:hover h3 { color: var(--accent); }
   display: block;
 }
 
+
+/* ============================================
+   14. SERTIFIKATLAR (Men haqimda sahifasi)
+   ============================================ */
+/* Kartalar ustunlarga tiziladi: kompyuterda 2-3 ta, telefonda 1 ta */
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 20px;
+}
+
+.cert-card {
+  display: block;
+  color: inherit;
+}
+
+/* Sertifikat rasmi: kartaning kengligida, burchaklari yumaloq */
+.cert-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  background: #fff;                  /* rasm yuklanguncha oq joy turadi */
+}
