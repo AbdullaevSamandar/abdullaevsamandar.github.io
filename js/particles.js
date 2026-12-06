@@ -2,7 +2,7 @@
 // particles.js: bosh sahifadagi "zarrachalar" effekti
 //
 // G'oya: minglab kichik yashil nuqtalar birgalikda shakl yasaydi.
-// Pastga aylantirganda (scroll) nuqtalar sochilib ketadi va keyingi
+// Har bir necha soniyada nuqtalar sochilib ketadi va keyingi
 // shaklga yig'iladi:  S harfi -> terminal ">_" -> qulf -> globus
 //
 // Hech qanday tashqi kutubxona ishlatilmaydi: faqat brauzerning o'z
@@ -11,7 +11,7 @@
 
 (function () {
   const canvas = document.querySelector(".particles-canvas");
-  if (!canvas || !document.querySelector(".hero-scroll")) return;
+  if (!canvas || !document.querySelector(".hero-image")) return;
 
   // "Harakatni kamaytirish" yoqilgan bo'lsa, effektni umuman ishga tushirmaymiz:
   // oddiy "S" rasmi qoladi
@@ -147,7 +147,6 @@
   // ---------- 3. O'LCHAM VA JOYLASHUV ----------
   // Kanvas "hero" bo'limining ichida turadi. Shakl markazi: eski "S" doirasi joyi
   const hero = document.querySelector(".hero");
-  const heroScroll = document.querySelector(".hero-scroll");
   const stageLabel = document.querySelector(".hero-stage");
   let width = 0, height = 0, dpr = 1, centerX = 0, centerY = 0, scale = 0;
 
@@ -167,46 +166,48 @@
   }
 
 
-  // ---------- 4. SCROLL VA SICHQONCHA ----------
-  // hero-scroll baland quti, hero esa uning ichida "yopishib" (sticky) turadi.
-  // Shu quti bo'ylab qancha pastga tushganimiz = qaysi shakl ko'rinishi
-  let progress = 0;        // hozir ko'rsatilayotgan holat (silliq o'zgaradi)
-  let target = 0;          // scroll bo'yicha bo'lishi kerak bo'lgan holat
+  // ---------- 4. VAQT VA SICHQONCHA ----------
+  // Shakllar o'zi, vaqt bo'yicha almashadi: har biri HOLD ms turadi,
+  // keyin MORPH ms davomida sochilib, keyingisiga yig'iladi. Globusdan keyin yana "S"
+  const HOLD = 3000;
+  const MORPH = 1600;
+  let elapsed = 0;               // effekt ko'rinib turgan umumiy vaqt
+  let visible = true;            // hero ekranda ko'rinyaptimi
   let mouseX = 0, mouseY = 0;
-  let spin = 0, lastTime = 0;   // globus aylanishi uchun
+  let spin = 0, lastTime = 0;    // globus aylanishi uchun
 
   // Har bir shakl uchun yozuv (o'zbekcha va inglizcha)
   const labels = {
     uz: ["01 / Salom", "02 / Linux", "03 / Kiberxavfsizlik", "04 / Veb-dasturlash"],
     en: ["01 / Hello", "02 / Linux", "03 / Cybersecurity", "04 / Web development"]
   };
-  let shownStage = -1;
 
-  function updateTarget() {
-    const top = heroScroll.getBoundingClientRect().top;
-    const range = heroScroll.offsetHeight - hero.offsetHeight;
-    const ratio = range > 0 ? Math.min(Math.max(-top / range, 0), 1) : 0;
-
-    // Har bir shakl bir oz "to'xtab" tursin: o'tish faqat ikki shakl orasining
-    // o'rta qismida bo'ladi, chetlarida shakl joyida qoladi
-    const raw = ratio * (shapes.length - 1);
-    const k = Math.floor(raw);
-    const f = Math.min(Math.max((raw - k - 0.25) / 0.5, 0), 1);
-    target = Math.min(k + f, shapes.length - 1);
-  }
-
-  function updateLabel() {
-    const stage = Math.round(progress);
+  function updateLabel(stage) {
     const lang = document.documentElement.lang === "en" ? "en" : "uz";
     const text = labels[lang][stage];
     if (stageLabel && stageLabel.textContent !== text) {
       stageLabel.textContent = text;     // textContent: xavfsiz usul
-      shownStage = stage;
     }
   }
 
-  window.addEventListener("scroll", updateTarget, { passive: true });
-  window.addEventListener("resize", () => { resize(); updateTarget(); });
+  // Hero ekrandan chiqib ketganda chizishni to'xtatamiz: protsessor va batareya tejaladi
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((entries) => {
+      visible = entries[0].isIntersecting;
+      if (visible) start();
+    }).observe(hero);
+  }
+
+  // Chizish siklini ishga tushiradi (ikki marta ishga tushib qolmasligi uchun "running" belgisi)
+  let running = false;
+  function start() {
+    if (running || !shapes.length) return;
+    running = true;
+    lastTime = 0;
+    requestAnimationFrame(frame);
+  }
+
+  window.addEventListener("resize", resize);
   window.addEventListener("pointermove", (e) => {
     mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
     mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
@@ -218,20 +219,27 @@
   const ease = (t) => t * t * (3 - 2 * t);
 
   function frame(time) {
-    progress += (target - progress) * 0.07;     // keskin emas, asta-sekin yetib boradi
-    updateLabel();
+    if (!visible) { running = false; return; }  // ko'rinmasa, chizmaymiz (qaytib kelganda qayta boshlanadi)
 
-    const k = Math.min(Math.floor(progress), shapes.length - 2);
-    const t = ease(Math.min(Math.max(progress - k, 0), 1));
+    const dt = lastTime ? Math.min(time - lastTime, 100) : 16;
+    lastTime = time;
+    elapsed += dt;
+
+    // Hozir qaysi shakl va o'tishning qayerida turibmiz
+    const n = shapes.length;
+    const cycle = elapsed % (n * (HOLD + MORPH));
+    const k = Math.floor(cycle / (HOLD + MORPH));
+    const inside = cycle - k * (HOLD + MORPH);
+    const t = inside < HOLD ? 0 : ease((inside - HOLD) / MORPH);
     const from = shapes[k];
-    const to = shapes[k + 1];
+    const to = shapes[(k + 1) % n];             // oxirgisidan keyin yana birinchisi
     const spread = Math.sin(t * Math.PI);       // o'rtada eng ko'p sochiladi, chetlarda 0
+    updateLabel(t < 0.5 ? k : (k + 1) % n);
 
     // Shakl u yoqdan-bu yoqqa tebranadi va sichqonchaga qarab buriladi.
-    // Globusga yaqinlashgan sari u to'liq aylana boshlaydi
-    const dt = lastTime ? time - lastTime : 16;
-    lastTime = time;
-    spin += dt * 0.0004 * Math.min(Math.max(progress - 2, 0), 1);
+    // Globus (4-shakl) paytida u to'liq aylanadi
+    const globe = k === n - 1 ? 1 - t : k === n - 2 ? t : 0;
+    spin += dt * 0.0005 * globe;
     const angleY = Math.sin(time * 0.0005) * 0.45 + mouseX * 0.3 + spin;
     const angleX = mouseY * 0.2;
     const cosY = Math.cos(angleY), sinY = Math.sin(angleY);
@@ -274,10 +282,8 @@
   const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
   fontsReady.then(() => {
     shapes = [shapeLetter(), shapeTerminal(), shapeLock(), shapeGlobe()];
-    document.body.classList.add("has-particles");   // CSS hero'ni baland qiladi va "S" doirasini yashiradi
+    document.body.classList.add("has-particles");   // CSS eski "S" doirasini yashiradi
     resize();
-    updateTarget();
-    progress = target;
-    requestAnimationFrame(frame);
+    start();
   });
 })();
