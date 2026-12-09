@@ -48,9 +48,10 @@ const english = {
   "nav.contact": "Contact us",
   "nav.login": "Log in",
   "nav.logout": "Log out",
-  "nav.files": "Files",
-  "files.title": "Files",
-  "files.lead": "Useful files. Sign up to download them.",
+  "nav.files": "CTF scripts",
+  "files.title": "CTF scripts",
+  "files.lead": "My scripts for CTF challenges. Sign in to download them.",
+  "files.warn": "Use these scripts only on systems you own or are allowed to test (CTF platforms, your own lab). Attacking other people's systems is illegal.",
   "footer.rights": "All rights reserved.",
 
   "hero.title": "Hi, I'm Samandar",

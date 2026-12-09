@@ -50,8 +50,7 @@ function updateNav() {
     location.href = "index.html";
   });
 
-  // Kirganlarga "Fayllar", admin'ga yana "Admin" havolasini qo'shamiz
-  addNavLink(loginLink, "files.html", "Fayllar", "nav.files");
+  // Admin'ga "Admin" havolasini qo'shamiz ("CTF scripts" havolasi hammaga HTML'da bor)
   if (currentProfile?.role === "admin") {
     addNavLink(loginLink, "admin.html", "Admin");
   }

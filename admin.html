@@ -34,6 +34,7 @@
         <li><a href="about.html" data-i18n="nav.about">Men haqimda</a></li>
         <li><a href="projects.html" data-i18n="nav.projects">Loyihalar</a></li>
         <li><a href="blog.html" data-i18n="nav.blog">Blog</a></li>
+        <li><a href="files.html" data-i18n="nav.files">CTF scripts</a></li>
         <li><a href="contact.html" data-i18n="nav.contact">Men bilan bog'lanish</a></li>
         <li><a href="login.html" class="nav-login" data-i18n="nav.login">Kirish</a></li>
       </ul>
@@ -59,7 +60,7 @@
       <div class="auth-tabs admin-tabs" role="tablist">
         <button type="button" class="auth-tab active" data-tab="posts">Postlar</button>
         <button type="button" class="auth-tab" data-tab="users">Foydalanuvchilar</button>
-        <button type="button" class="auth-tab" data-tab="files">Fayllar</button>
+        <button type="button" class="auth-tab" data-tab="files">CTF scripts</button>
         <button type="button" class="auth-tab" data-tab="messages">Xabarlar</button>
       </div>
 
@@ -104,7 +105,7 @@
       <section class="admin-panel" id="panel-files" hidden>
         <form class="auth-form admin-form" id="file-form">
           <label>Fayl
-            <input type="file" name="file" required accept=".pdf,.zip,.txt,.png,.jpg,.jpeg,.webp,.docx,.xlsx,.pptx,.mp3,.mp4">
+            <input type="file" name="file" required accept=".pdf,.zip,.txt,.png,.jpg,.jpeg,.webp,.docx,.xlsx,.pptx,.mp3,.mp4,.py,.sh,.c,.rb,.ps1,.md">
           </label>
           <label>Nomi
             <input type="text" name="title" required maxlength="200">

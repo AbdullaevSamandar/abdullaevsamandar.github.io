@@ -18,7 +18,7 @@ function humanSize(bytes) {
 sessionReady.then(async () => {
   if (!db) { filesGate.textContent = "Supabase ulanmagan."; return; }
   if (!currentUser) {
-    filesGate.replaceChildren("Fayllarni ko'rish uchun ", makeLoginLink("kiring yoki ro'yxatdan o'ting"), ".");
+    filesGate.replaceChildren("Skriptlarni ko'rish va yuklab olish uchun ", makeLoginLink("kiring yoki ro'yxatdan o'ting"), ".");
     return;
   }
 
@@ -28,7 +28,7 @@ sessionReady.then(async () => {
     .order("created_at", { ascending: false });
 
   if (error) { filesGate.textContent = "Fayllarni yuklab bo'lmadi."; return; }
-  if (data.length === 0) { filesGate.textContent = "Hozircha fayl yo'q."; return; }
+  if (data.length === 0) { filesGate.textContent = "Hozircha skript yo'q. Tez orada qo'shiladi."; return; }
 
   filesGate.hidden = true;
   fileList.hidden = false;

@@ -262,7 +262,10 @@ fileForm.addEventListener("submit", async (event) => {
   // Xavfsizlik: faqat ruxsat berilgan turdagi fayllar (ro'yxat, "oq ro'yxat").
   // .html, .svg, .js kabi fayllar ichida zararli kod bo'lishi mumkin, ularni olmaymiz.
   // Asosiy tekshiruv Supabase'da ham bor (04-security.sql)
-  const allowed = ["pdf", "zip", "txt", "png", "jpg", "jpeg", "webp", "docx", "xlsx", "pptx", "mp3", "mp4"];
+  // Skriptlar (.py, .sh va h.k.) faqat ODDIY MATN sifatida saqlanadi: brauzer ularni
+  // ishga tushirmaydi, faqat yuklab oladi
+  const scriptExts = ["py", "sh", "c", "rb", "ps1", "md"];
+  const allowed = ["pdf", "zip", "txt", "png", "jpg", "jpeg", "webp", "docx", "xlsx", "pptx", "mp3", "mp4", ...scriptExts];
   const ext = file.name.split(".").pop().toLowerCase();
   if (!allowed.includes(ext)) return say("Bu turdagi faylni yuklab bo'lmaydi. Ruxsat: " + allowed.join(", "), "error");
   if (file.size > 50 * 1024 * 1024) return say("Fayl 50 MB dan katta bo'lmasin.", "error");
@@ -275,7 +278,9 @@ fileForm.addEventListener("submit", async (event) => {
   say("Yuklanyapti...");
 
   // 1) Faylning o'zini Storage'ga yuklaymiz
-  const { error: upErr } = await db.storage.from("files").upload(safeName, file);
+  // Skriptni "text/plain" turidagi yangi faylga o'raymiz (brauzer .py ga turli tur beradi)
+  const body = scriptExts.includes(ext) ? new File([file], safeName, { type: "text/plain" }) : file;
+  const { error: upErr } = await db.storage.from("files").upload(safeName, body, scriptExts.includes(ext) ? { contentType: "text/plain" } : {});
   if (upErr) {
     button.disabled = false;
     return say("Fayl yuklanmadi. Qayta urinib ko\'ring.", "error");

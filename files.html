@@ -8,8 +8,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://vvlugouumaiwvsxvilxc.supabase.co wss://vvlugouumaiwvsxvilxc.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <!-- Boshqa saytga o'tganda manzilimizning faqat domeni yuboriladi -->
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="description" content="Samandarning fayllari: faqat ro'yxatdan o'tganlar uchun">
-  <title>Samandar | Fayllar</title>
+  <meta name="description" content="Samandarning CTF skriptlari: yuklab olish uchun saytga kiring">
+  <title>Samandar | CTF scripts</title>
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,6 +32,7 @@
         <li><a href="about.html" data-i18n="nav.about">Men haqimda</a></li>
         <li><a href="projects.html" data-i18n="nav.projects">Loyihalar</a></li>
         <li><a href="blog.html" data-i18n="nav.blog">Blog</a></li>
+        <li><a href="files.html" class="active" data-i18n="nav.files">CTF scripts</a></li>
         <li><a href="contact.html" data-i18n="nav.contact">Men bilan bog'lanish</a></li>
         <li><a href="login.html" class="nav-login" data-i18n="nav.login">Kirish</a></li>
       </ul>
@@ -45,8 +46,11 @@
   </header>
 
   <main class="page">
-    <h1 class="page-title" data-i18n="files.title">Fayllar</h1>
-    <p class="page-lead" data-i18n="files.lead">Foydali fayllar. Yuklab olish uchun ro'yxatdan o'ting.</p>
+    <h1 class="page-title" data-i18n="files.title">CTF scripts</h1>
+    <p class="page-lead" data-i18n="files.lead">CTF topshiriqlari uchun yozgan skriptlarim. Yuklab olish uchun saytga kiring.</p>
+
+    <!-- Ogohlantirish: skriptlarni faqat ruxsat berilgan joyda ishlatish kerak -->
+    <p class="ctf-warn" data-i18n="files.warn">Bu skriptlarni faqat o'zingizga tegishli yoki sinashga ruxsat berilgan tizimlarda ishlating (CTF platformalari, o'z laboratoriyangiz). Boshqalarning tizimiga hujum qilish qonunga zid.</p>
 
     <!-- Kirmagan bo'lsa shu yozuv chiqadi -->
     <p class="admin-gate" id="files-gate">Yuklanyapti...</p>
