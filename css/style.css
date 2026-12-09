@@ -1081,3 +1081,38 @@ a.social-card:hover h3 { color: var(--accent); }
   margin-bottom: 16px;
   background: #fff;                  /* rasm yuklanguncha oq joy turadi */
 }
+
+
+/* ===== "Sayt hali qurilmoqda" lentasi ===== */
+.build-notice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px 6%;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8rem;
+  text-align: center;
+  color: #fbbf24;                          /* sariq: "ehtiyot" rangi */
+  background: rgba(251, 191, 36, 0.08);
+  border-bottom: 1px solid rgba(251, 191, 36, 0.25);
+}
+
+/* Miltillab turadigan kichik nuqta */
+.build-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #fbbf24;
+  animation: build-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes build-pulse {
+  50% { opacity: 0.3; }
+}
+
+/* Harakatni yoqtirmaydiganlar uchun animatsiyani o'chiramiz */
+@media (prefers-reduced-motion: reduce) {
+  .build-dot { animation: none; }
+}

@@ -40,6 +40,7 @@ if (menuBtn && nav) {
 // Inglizcha matnlar lug'ati. Kalit (chapda) HTML'dagi data-i18n bilan bir xil
 // O'zbekcha matnlar lug'atda yo'q: ular HTML'ning o'zidan olinadi
 const english = {
+  "notice.building": "This site is under construction: some sections are not finished yet.",
   "nav.home": "Home",
   "nav.about": "About",
   "nav.projects": "Projects",
