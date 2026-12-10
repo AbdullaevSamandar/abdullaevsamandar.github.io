@@ -4,6 +4,8 @@
 // G'oya: minglab kichik yashil nuqtalar birgalikda shakl yasaydi.
 // Har bir necha soniyada nuqtalar sochilib ketadi va keyingi
 // shaklga yig'iladi:  S harfi -> terminal ">_" -> qulf -> globus
+// Sichqoncha (yoki barmoq) yaqinidagi nuqtalar chetga qochadi va
+// keyin sekin o'z joyiga qaytadi
 //
 // Hech qanday tashqi kutubxona ishlatilmaydi: faqat brauzerning o'z
 // <canvas> chizish vositasi. Shuning uchun yangi xavfsizlik xavfi yo'q.
@@ -174,6 +176,14 @@
   let elapsed = 0;               // effekt ko'rinib turgan umumiy vaqt
   let visible = true;            // hero ekranda ko'rinyaptimi
   let mouseX = 0, mouseY = 0;
+
+  // Sichqoncha ekrandagi joyi (piksel) va u hozir sahifa ustidami
+  let pointerX = 0, pointerY = 0, pointerActive = false;
+  const PUSH_RADIUS = isSmall ? 70 : 110;    // shu masofadagi nuqtalar qochadi
+  const PUSH_POWER = 2.2;                    // qanchalik kuchli itariladi
+  // Har bir nuqtaning "siljishi" va tezligi: itarilganda o'zgaradi, keyin 0 ga qaytadi
+  const offX = new Float32Array(COUNT), offY = new Float32Array(COUNT);
+  const velX = new Float32Array(COUNT), velY = new Float32Array(COUNT);
   let spin = 0, lastTime = 0;    // globus aylanishi uchun
 
   // Har bir shakl uchun yozuv (o'zbekcha va inglizcha)
@@ -208,10 +218,20 @@
   }
 
   window.addEventListener("resize", resize);
-  window.addEventListener("pointermove", (e) => {
+  function onPointer(e) {
     mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
     mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
-  }, { passive: true });
+    pointerX = e.clientX;
+    pointerY = e.clientY;
+    pointerActive = true;
+  }
+  window.addEventListener("pointermove", onPointer, { passive: true });
+  window.addEventListener("pointerdown", onPointer, { passive: true });   // telefonda barmoq tekkanda
+  // Sichqoncha oynadan chiqsa yoki barmoq ko'tarilsa, itarish to'xtaydi
+  document.addEventListener("pointerleave", () => { pointerActive = false; });
+  window.addEventListener("blur", () => { pointerActive = false; });
+  window.addEventListener("pointerup", (e) => { if (e.pointerType !== "mouse") pointerActive = false; });
+  window.addEventListener("pointercancel", () => { pointerActive = false; });
 
 
   // ---------- 5. CHIZISH ----------
@@ -245,6 +265,13 @@
     const cosY = Math.cos(angleY), sinY = Math.sin(angleY);
     const cosX = Math.cos(angleX), sinX = Math.sin(angleX);
 
+    // Sichqoncha joyini kanvas ichidagi koordinataga o'tkazamiz
+    const heroBox = hero.getBoundingClientRect();
+    const pX = pointerX - heroBox.left;
+    const pY = pointerY - heroBox.top;
+    const R2 = PUSH_RADIUS * PUSH_RADIUS;
+    const step = dt / 16;                       // tezlik kadrlar soniga bog'liq bo'lmasin
+
     ctx.clearRect(0, 0, width, height);
     ctx.globalCompositeOperation = "lighter";   // ustma-ust tushgan nuqtalar yorqinroq: "nur" effekti
 
@@ -267,10 +294,28 @@
       const px = centerX + x1 * scale * depth * 1.8;
       const py = centerY + y1 * scale * depth * 1.8;
       const size = s.size * depth * 2;
+
+      // Sichqoncha itarishi: yaqin bo'lsa, nuqtani undan uzoqqa suramiz
+      if (pointerActive) {
+        const dx = px + offX[i] - pX;
+        const dy = py + offY[i] - pY;
+        const d2 = dx * dx + dy * dy;
+        if (d2 < R2 && d2 > 0.01) {
+          const d = Math.sqrt(d2);
+          const force = (1 - d / PUSH_RADIUS) * PUSH_POWER * step;
+          velX[i] += (dx / d) * force;
+          velY[i] += (dy / d) * force;
+        }
+      }
+      // "Prujina": nuqta sekin o'z joyiga qaytadi, tezligi asta so'nadi
+      velX[i] = (velX[i] - offX[i] * 0.03 * step) * Math.pow(0.88, step);
+      velY[i] = (velY[i] - offY[i] * 0.03 * step) * Math.pow(0.88, step);
+      offX[i] += velX[i] * step;
+      offY[i] += velY[i] * step;
       const alpha = Math.min(0.3 + depth * 0.9, 1) * (1 - spread * 0.3);
 
       ctx.fillStyle = `rgba(${COLOR}, ${alpha})`;
-      ctx.fillRect(px, py, size, size);
+      ctx.fillRect(px + offX[i], py + offY[i], size, size);
     }
 
     requestAnimationFrame(frame);
